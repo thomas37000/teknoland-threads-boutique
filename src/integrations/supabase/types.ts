@@ -852,11 +852,18 @@ export type Database = {
         Args: { bucket: string }
         Returns: undefined
       }
+      set_user_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: undefined
+      }
       slugify: { Args: { input: string }; Returns: string }
     }
     Enums: {
       actif_state: "compose" | "compose un peu" | "ne compose plus" | "en pause"
-      app_role: "admin" | "seller" | "client" | "distributor"
+      app_role: "admin" | "client"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -985,7 +992,7 @@ export const Constants = {
   public: {
     Enums: {
       actif_state: ["compose", "compose un peu", "ne compose plus", "en pause"],
-      app_role: ["admin", "seller", "client", "distributor"],
+      app_role: ["admin", "client"],
     },
   },
 } as const
