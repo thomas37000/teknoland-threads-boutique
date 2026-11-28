@@ -127,7 +127,6 @@ export const addProduct = async ({
       sizes: uniqueSizes,
       colors: uniqueColors,
       size_stocks: sizeStocksToSave,
-      seller_id: (await supabase.auth.getUser()).data.user?.id,
       is_new: true,
     },
   ]);

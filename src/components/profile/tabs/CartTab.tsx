@@ -10,16 +10,9 @@ const CartTab = () => {
     updateQuantity,
     removeFromCart,
     subtotal,
-    reservedItems,
-    removeReservedItem,
   } = useCart();
 
-  const reservedTotal = reservedItems.reduce(
-    (t, i) => t + i.price * i.quantity,
-    0,
-  );
-
-  if (cartItems.length === 0 && reservedItems.length === 0) {
+  if (cartItems.length === 0) {
     return (
       <Card>
         <CardHeader>
@@ -88,27 +81,6 @@ const CartTab = () => {
         </Card>
       )}
 
-      {reservedItems.length > 0 && (
-        <Card>
-          <CardHeader>
-            <CardTitle>Panier sauvegardé ({reservedItems.length} articles)</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            {reservedItems.map((item) => (
-              <div
-                key={`reserved-${item.id}-${item.size}-${item.color}`}
-                className="flex items-center space-x-4 p-4 border rounded-lg"
-              >
-                <img
-                  src={item.image}
-                  alt={item.name}
-                  className="w-16 h-16 object-cover rounded"
-                />
-                <div className="flex-1">
-                  <h3 className="font-medium">{item.name}</h3>
-                  {item.size && (
-                    <p className="text-sm text-gray-500">Taille: {item.size}</p>
-                  )}
                   {item.color && (
                     <p className="text-sm text-gray-500">Couleur: {item.color}</p>
                   )}
