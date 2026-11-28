@@ -4,7 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { Loader2 } from "lucide-react";
 
-type InviteRole = "client" | "seller" | "distributor" | "admin";
+type InviteRole = "client" | "admin";
 
 interface InviteUserDialogProps {
   isOpen: boolean;
@@ -118,8 +118,6 @@ const InviteUserDialog = ({ isOpen, onClose, onInvited }: InviteUserDialogProps)
             className="w-full px-3 py-2 border border-gray-300 rounded-md"
           >
             <option value="client">Client</option>
-            <option value="seller">Vendeur</option>
-            <option value="distributor">Distributeur</option>
             <option value="admin">Admin</option>
           </select>
         </div>

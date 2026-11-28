@@ -9,10 +9,9 @@ interface CartSummaryProps {
   totalPrice: number;
   onCheckout: () => void;
   onClearCart: () => void;
-  onReserve?: () => void;
 }
 
-const CartSummary = ({ totalPrice, onCheckout, onClearCart, onReserve }: CartSummaryProps) => {
+const CartSummary = ({ totalPrice, onCheckout, onClearCart }: CartSummaryProps) => {
   const { t } = useTranslation();
   return (
     <Card>
@@ -41,16 +40,6 @@ const CartSummary = ({ totalPrice, onCheckout, onClearCart, onReserve }: CartSum
         </div>
         
         <div className="space-y-2">
-           {/* Réserver la commande && Order reserve */}
-          {onReserve && (
-            <Button 
-              onClick={onReserve}
-              className="w-full bg-tekno-green hover:bg-tekno-green/90"
-              disabled={totalPrice === 0}
-            >
-              {t("cart.reserve")}
-            </Button>
-          )}
 
           {/* Finnaliser la commande && Order summary */}
           <Button 

@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { useDistributorAccess } from "@/hooks/use-distributor-access";
+import { useAuth } from "@/hooks/use-auth";
 import { useToast } from "@/hooks/use-toast";
 import { useCart } from "@/hooks/use-cart";
 import {
@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Plus, RefreshCw, Users } from "lucide-react";
+import { Plus, RefreshCw } from "lucide-react";
 import TableSkeleton from "@/components/skeletons/TableSkeleton";
 
 import { EMPTY_VINYLE } from "./types";
@@ -21,20 +21,19 @@ import { useVinylesData } from "./hooks/useVinylesData";
 import { VinyleTable } from "./components/VinyleTable";
 import { VinyleFormDialog } from "./components/VinyleFormDialog";
 import { DeleteVinyleDialog } from "./components/DeleteVinyleDialog";
-import { ManageDistributorsDialog } from "./components/ManageDistributorsDialog";
 
 /**
- * Page « Distribution » — vue admin/distributeur des vinyles Airtable.
+ * Page « Distribution » — vue admin des vinyles Airtable.
  *
  * Responsabilités :
  * - Chargement des vinyles + artistes via `useVinylesData` (edge `airtable-proxy`).
  * - Recherche, tri (prix distributeur) et groupement (Teknoland > Echange > autres).
  * - Panier local (quantité par record) et ajout au panier global (checkout Stripe
  *   déclenché depuis la page Panier, cf. `create-vinyle-checkout`).
- * - CRUD Airtable réservé aux admins + gestion des rôles `distributor`.
+ * - CRUD Airtable réservé aux admins.
  */
 const DistributionPage = () => {
-  const { isAdmin } = useDistributorAccess();
+  const { isAdmin } = useAuth();
   const { toast } = useToast();
   const { addToCart } = useCart();
   const { records, artistes, loading, refetch } = useVinylesData();
@@ -58,7 +57,6 @@ const DistributionPage = () => {
   const [saving, setSaving] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [toDelete, setToDelete] = useState<VinyleRecord | null>(null);
-  const [manageOpen, setManageOpen] = useState(false);
 
   // Résolution record ID -> nom d'artiste pour l'affichage.
   const artisteMap = useMemo(() => {
@@ -286,13 +284,7 @@ const DistributionPage = () => {
               </Button>
               {isAdmin && (
                 <>
-                  <Button
-                    variant="outline"
-                    onClick={() => setManageOpen(true)}
-                  >
-                    <Users className="h-4 w-4 mr-2" />
-                    Distributeurs
-                  </Button>
+
                   <Button onClick={openAdd}>
                     <Plus className="h-4 w-4 mr-2" />
                     Ajouter un vinyle
@@ -352,12 +344,6 @@ const DistributionPage = () => {
         onConfirm={handleDelete}
       />
 
-      {isAdmin && (
-        <ManageDistributorsDialog
-          open={manageOpen}
-          onOpenChange={setManageOpen}
-        />
-      )}
     </div>
   );
 };

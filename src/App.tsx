@@ -9,8 +9,6 @@ import { AuthProvider } from "@/hooks/use-auth";
 import { Client } from "@/types";
 import ProtectedRoute from "./components/ProtectedRoute";
 import AdminRoute from "./components/AdminRoute";
-import SellerRoute from "./components/SellerRoute";
-import DistributorRoute from "./components/DistributorRoute";
 import Index from "./pages/Index";
 import ShopPage from "./pages/ShopPage";
 import ProductPage from "./pages/ProductPage";
@@ -18,11 +16,9 @@ import CartPage from "./pages/CartPage";
 import AboutPage from "./pages/AboutPage";
 import ContactPage from "./pages/ContactPage";
 import AdminPage from "./pages/AdminPage";
-import SellerPage from "./pages/SellerPage";
 import ProfilePage from "./pages/ProfilePage";
 import AuthPage from "./pages/AuthPage";
 import PaymentSuccessPage from "./pages/PaymentSuccessPage";
-import VendorStorePage from "./pages/VendorStorePage";
 import DistributionPage from "./pages/DistributionPage";
 import NewsletterConfirmPage from "./pages/NewsletterConfirmPage";
 import NotFound from "./pages/NotFound";
@@ -56,7 +52,6 @@ const AppContent = () => {
           <Route path="/shop" element={<ShopPage />} />
           <Route path="/shop/:category" element={<ShopPage />} />
           <Route path="/product/:category/:slug" element={<ProductPage />} />
-          <Route path="/vendor/:vendorId" element={<VendorStorePage />} />
           <Route path="/cart" element={<CartPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/contact" element={<ContactPage />} />
@@ -74,14 +69,6 @@ const AppContent = () => {
             } 
           />
           <Route 
-            path="/seller" 
-            element={
-              <SellerRoute>
-                <SellerPage />
-              </SellerRoute>
-            } 
-          />
-          <Route 
             path="/profile" 
             element={
               <ProtectedRoute>
@@ -93,9 +80,9 @@ const AppContent = () => {
           <Route
             path="/distribution"
             element={
-              <DistributorRoute>
+              <AdminRoute>
                 <DistributionPage />
-              </DistributorRoute>
+              </AdminRoute>
             }
           />
           <Route path="/newsletter/confirm" element={<NewsletterConfirmPage />} />

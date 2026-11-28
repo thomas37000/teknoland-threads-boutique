@@ -11,7 +11,6 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Edit, Trash2, Eye } from "lucide-react";
 import { Product } from "@/types";
-import { useAuth } from "@/hooks/use-auth";
 import { Link } from "react-router-dom";
 import {
   Pagination,
@@ -31,8 +30,6 @@ interface AdminProductTableProps {
   totalPages: number;
   onPageChange: (page: number) => void;
   calculateTotalStock: (product: Product) => number;
-  showSeller?: boolean;
-  sellers?: any[];
 }
 
 export const AdminProductTable = ({
@@ -43,11 +40,8 @@ export const AdminProductTable = ({
   currentPage,
   totalPages,
   onPageChange,
-  calculateTotalStock,
-  showSeller = true,
-  sellers = []
+  calculateTotalStock
 }: AdminProductTableProps) => {
-  const { user } = useAuth();
   if (isLoading) {
     return (
       <div className="flex items-center justify-center py-8">
@@ -79,7 +73,6 @@ export const AdminProductTable = ({
             <TableHead>Slug</TableHead>
             <TableHead>Prix</TableHead>
             <TableHead>Catégorie</TableHead>
-            {showSeller && <TableHead>Vendeur</TableHead>}
             <TableHead>Stock</TableHead>
             <TableHead>Date de crétion</TableHead>
             <TableHead>Actions</TableHead>
@@ -88,13 +81,12 @@ export const AdminProductTable = ({
         <TableBody>
           {products.length === 0 ? (
             <TableRow>
-              <TableCell colSpan={showSeller ? 8 : 7} className="text-center py-10">
+              <TableCell colSpan={8} className="text-center py-10">
                 Aucun produit trouvé
               </TableCell>
             </TableRow>
           ) : (
             products.map((product) => {
-              const seller = sellers.find(s => s.id === product.seller_id);
               return (
                 <TableRow key={product.id}>
                   <TableCell>
@@ -112,13 +104,7 @@ export const AdminProductTable = ({
                       {product.category}
                     </Badge>
                   </TableCell>
-                  {showSeller && (
-                    <TableCell>
-                      <Badge variant="secondary">
-                        {seller?.full_name || seller?.email || 'Admin'}
-                      </Badge>
-                    </TableCell>
-                  )}
+
 
                   {/* Colonne Stock */}
                   <TableCell>
@@ -149,7 +135,7 @@ export const AdminProductTable = ({
                           <Eye size={14} />
                         </Link>
                       </Button>
-                      {(!product.seller_id || product.seller_id === user?.id) && (
+                      {(
                         <>
                           <Button
                             variant="outline"

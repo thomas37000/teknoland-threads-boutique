@@ -22,7 +22,6 @@ const SortSelect = ({ sortOption, onSortChange }: SortSelectProps) => {
           <SelectItem value="new-only">{t('shop.newOnly', { defaultValue: 'Nouveautés' })}</SelectItem>
           <SelectItem value="price-low">{t('shop.priceLow')}</SelectItem>
           <SelectItem value="price-high">{t('shop.priceHigh')}</SelectItem>
-          <SelectItem value="seller">{t('shop.seller')}</SelectItem>
         </SelectContent>
       </Select>
     </div>

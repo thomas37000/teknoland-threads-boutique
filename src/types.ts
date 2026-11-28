@@ -22,7 +22,6 @@ export interface Product {
   colorImages?: { [color: string]: string };
   size_stocks?: { [size: string]: number } | null;
   variations?: ProductVariation[];
-  seller_id?: string;
   created_at: string;
   slug?: string | null;
 }
@@ -38,7 +37,7 @@ export interface Client {
   totalSpent: number;
   lastPurchase: string;
   accountStatus: "active" | "inactive";
-  roles: "client" | "admin" | "seller";
+  roles: "client" | "admin";
   cookieConsent?: boolean;
   cookieConsentDate?: string;
 }

@@ -60,12 +60,10 @@ const ClientTable: React.FC<ClientTableProps> = ({ clients, onEdit, onDelete, sh
                   className={`inline-block px-2 py-1 rounded text-xs ${
                     client.roles === "admin"
                       ? "bg-purple-100 text-purple-800"
-                      : client.roles === "seller"
-                      ? "bg-orange-100 text-orange-800"
                       : "bg-blue-100 text-blue-800"
                   }`}
                 >
-                  {client.roles === "admin" ? "Admin" : client.roles === "seller" ? "Vendeur" : "Client"}
+                  {client.roles === "admin" ? "Admin" : "Client"}
                 </span>
               </TableCell>
               {showActions && (

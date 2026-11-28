@@ -1,16 +1,13 @@
 
-import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { ShoppingCart, Heart, CreditCard, User } from "lucide-react";
+import { ShoppingCart, Heart } from "lucide-react";
 import { useCart } from "@/hooks/use-cart";
 import { useFavorites } from "@/hooks/use-favorites";
 import { Product } from "@/types";
 import { toast } from "sonner";
 import { createCheckoutSession } from "@/utils/stripe";
 import { useTranslation } from "react-i18next";
-import { supabase } from "@/integrations/supabase/client";
 import { getColorCode } from "@/utils/color-mapping";
 
 interface ProductDetailsProps {
@@ -47,29 +44,6 @@ const ProductDetails = ({
   );
   const [localQuantity, setLocalQuantity] = useState(quantity);
   const [isProcessing, setIsProcessing] = useState(false);
-  const [sellerName, setSellerName] = useState<string>('');
-
-  // Fetch seller info
-  useEffect(() => {
-    const fetchSellerInfo = async () => {
-      if (product.seller_id) {
-        const { data } = await supabase
-          .from('profiles')
-          .select('full_name, email, brand_name')
-          .eq('id', product.seller_id)
-          .maybeSingle();
-        
-        if (data) {
-          setSellerName(data.brand_name || data.full_name || data.email || 'Vendeur');
-        }
-      } else {
-        setSellerName('Teknoland');
-      }
-    };
-
-    fetchSellerInfo();
-  }, [product.seller_id]);
-
   // Use either internal or external state management based on props
   const handleSizeChange = (size: string) => {
     if (setSelectedSize) {
@@ -269,17 +243,7 @@ const ProductDetails = ({
               {t('product.newProduct')}
             </span>
           )}
-          {/* Seller badge */}
-          {/* <Link 
-            to={product.seller_id ? `/vendor/${product.seller_id}` : '#'}
-            className={product.seller_id ? "hover:opacity-80 transition-opacity" : "cursor-default"}
-            onClick={(e) => !product.seller_id && e.preventDefault()}
-          >
-            <Badge variant="secondary" className="text-xs">
-              <User size={12} className="mr-1" />
-              {sellerName}
-            </Badge>
-          </Link> */}
+
         </div>
       </div>
 

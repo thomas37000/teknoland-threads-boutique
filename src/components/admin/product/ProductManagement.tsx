@@ -24,8 +24,6 @@ const ProductManagement = ({ initialProducts }: ProductManagementProps) => {
   const [searchQuery, setSearchQuery] = useState("");
   const [categoryFilter, setCategoryFilter] = useState<string>("all");
   const [stockFilter, setStockFilter] = useState<string>("all");
-  const [sellers, setSellers] = useState<any[]>([]);
-  const [sellerFilter, setSellerFilter] = useState<string>("all");
   const [isLoading, setIsLoading] = useState(true);
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
@@ -43,18 +41,6 @@ const ProductManagement = ({ initialProducts }: ProductManagementProps) => {
     colors: [],
     size_stocks: {}
   });
-
-  const fetchSellers = async () => {
-    try {
-      const { data, error } = await supabase
-        .from('profiles')
-        .select('id, email, full_name, roles')
-        .in('roles', ['admin', 'seller']);
-      if (!error) setSellers(data || []);
-    } catch (error) {
-      console.error("Error:", error);
-    }
-  };
 
   const calculateTotalStock = (product: Product): number => {
     // Nouveau format avec variations
@@ -90,7 +76,6 @@ const ProductManagement = ({ initialProducts }: ProductManagementProps) => {
       }
     };
     fetchProducts();
-    fetchSellers();
   }, []);
 
   useEffect(() => {
@@ -111,12 +96,9 @@ const ProductManagement = ({ initialProducts }: ProductManagementProps) => {
     } else if (stockFilter === "in") {
       result = result.filter(product => calculateTotalStock(product) > 0);
     }
-    if (sellerFilter !== "all") {
-      result = result.filter(product => product.seller_id === sellerFilter);
-    }
     setFilteredProducts(result);
     setCurrentPage(1);
-  }, [products, searchQuery, categoryFilter, stockFilter, sellerFilter]);
+  }, [products, searchQuery, categoryFilter, stockFilter]);
 
   const handleAddProduct = async () => {
     try {
@@ -230,19 +212,7 @@ const ProductManagement = ({ initialProducts }: ProductManagementProps) => {
             </SelectContent>
           </Select>
 
-          <Select value={sellerFilter} onValueChange={setSellerFilter}>
-            <SelectTrigger className="w-40">
-              <SelectValue placeholder="Vendeur" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="all">Tous les vendeurs</SelectItem>
-              {sellers.map((seller) => (
-                <SelectItem key={seller.id} value={seller.id}>
-                  {seller.full_name || seller.email}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+
         </div>
       </div>
 
@@ -260,8 +230,6 @@ const ProductManagement = ({ initialProducts }: ProductManagementProps) => {
           totalPages={totalPages}
           onPageChange={setCurrentPage}
           calculateTotalStock={calculateTotalStock}
-          showSeller={true}
-          sellers={sellers}
         />
       )}
 

@@ -24,13 +24,11 @@ import {
 import { useNavigate } from "react-router-dom";
 
 const CartPage = () => {
-  const { items, removeFromCart, updateQuantity, getTotalPrice, clearCart, reserveCart } = useCart();
-  const { user, userRole } = useAuth();
+  const { items, removeFromCart, updateQuantity, getTotalPrice, clearCart } = useCart();
+  const { user } = useAuth();
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [showLoginDialog, setShowLoginDialog] = useState(false);
-  const [showReservedDialog, setShowReservedDialog] = useState(false);
-  const [reserveLoading, setReserveLoading] = useState(false);
 
   // Lien retour : si le panier contient des vinyles distributeur, on renvoie
   // vers /distribution plutôt que vers la boutique grand public.
@@ -82,56 +80,6 @@ const CartPage = () => {
 
   const handleLoginRedirect = () => {
     navigate("/auth");
-  };
-
-  const handleReserve = async () => {
-    if (!user) {
-      setShowLoginDialog(true);
-      return;
-    }
-    setReserveLoading(true);
-    try {
-      const summary = items
-        .map(
-          (i) =>
-            `- ${i.name}${i.size ? ` (Taille ${i.size})` : ""}${i.color ? ` (Couleur ${i.color})` : ""} x${i.quantity} — ${(i.price * i.quantity).toFixed(2)}€`,
-        )
-        .join("\n");
-      const total = getTotalPrice().toFixed(2);
-      const userName =
-        (user.user_metadata?.full_name as string | undefined) ||
-        (user.email as string | undefined)?.split("@")[0] ||
-        "Vendeur";
-      const message = `Nouvelle demande de réservation de commande.\n\nArticles :\n${summary}\n\nTotal : ${total}€`;
-      await supabase.from("contacts").insert([
-        {
-          name: userName,
-          email: user.email,
-          subject: "order",
-          message,
-        },
-      ]);
-      await supabase.functions.invoke("send-contact-notification", {
-        body: {
-          name: userName,
-          email: user.email,
-          subject: "order",
-          message,
-        },
-      });
-    } catch (err) {
-      console.error("Reservation notification error:", err);
-    } finally {
-      reserveCart();
-      setReserveLoading(false);
-      setShowReservedDialog(true);
-    }
-  };
-
-  const handleReservedDialogOk = () => {
-    setShowReservedDialog(false);
-    clearCart();
-    navigate("/profile?tab=cart");
   };
 
   if (items.length === 0) {
@@ -187,7 +135,6 @@ const CartPage = () => {
               totalPrice={getTotalPrice()}
               onCheckout={handleCheckout}
               onClearCart={clearCart}
-              onReserve={userRole === "seller" ? handleReserve : undefined}
             />
           </div>
         </div>
@@ -209,23 +156,7 @@ const CartPage = () => {
           </AlertDialogContent>
         </AlertDialog>
 
-        <AlertDialog open={showReservedDialog} onOpenChange={setShowReservedDialog}>
-          <AlertDialogContent>
-            <AlertDialogHeader>
-              <AlertDialogTitle>Réservation confirmée</AlertDialogTitle>
-              <AlertDialogDescription>
-                Votre commande a bien été réservée. L'administrateur va recevoir
-                une notification et validera votre réservation dans les meilleurs
-                délais.
-              </AlertDialogDescription>
-            </AlertDialogHeader>
-            <AlertDialogFooter>
-              <AlertDialogAction onClick={handleReservedDialogOk}>
-                OK
-              </AlertDialogAction>
-            </AlertDialogFooter>
-          </AlertDialogContent>
-        </AlertDialog>
+
       </div>
     </div>
   );

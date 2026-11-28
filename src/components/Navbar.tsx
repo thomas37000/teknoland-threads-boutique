@@ -7,15 +7,13 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useCart } from "@/hooks/use-cart";
 import { useAuth } from "@/hooks/use-auth";
-import { useDistributorAccess } from "@/hooks/use-distributor-access";
 import LanguageSelector from "./LanguageSelector";
 import ThemeToggle from "./ThemeToggle";
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { cartItems, totalItems } = useCart();
-  const { user, signOut, isAdmin, userRole } = useAuth();
-  const { hasAccess: hasDistributionAccess } = useDistributorAccess();
+  const { user, signOut, isAdmin } = useAuth();
   const { t } = useTranslation();
 
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
@@ -50,12 +48,7 @@ const Navbar = () => {
               {t('nav.admin')}
             </Link>
           )}
-          {userRole === 'seller' && (
-            <Link to="/seller" className="font-medium hover:text-tekno-blue transition-colors">
-              {t('nav.seller')}
-            </Link>
-          )}
-          {hasDistributionAccess && (
+          {isAdmin && (
             <Link to="/distribution" className="font-medium hover:text-tekno-blue transition-colors">
               Distribution
             </Link>
@@ -177,17 +170,8 @@ const Navbar = () => {
               </Link>
             )}
 
-            {userRole === 'seller' && (
-              <Link
-                to="/seller"
-                className="py-3 border-b font-medium text-tekno-blue"
-                onClick={toggleMenu}
-              >
-                {t('nav.seller')}
-              </Link>
-            )}
 
-            {hasDistributionAccess && (
+            {isAdmin && (
               <Link
                 to="/distribution"
                 className="py-3 border-b font-medium text-tekno-blue"

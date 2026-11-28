@@ -27,7 +27,6 @@ const ShopPage = () => {
   const [showBackToTop, setShowBackToTop] = useState(false);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [sellersData, setSellersData] = useState<{ [key: string]: string }>({});
 
   const topRef = useRef<HTMLDivElement>(null);
 
@@ -61,22 +60,6 @@ const ShopPage = () => {
         const transformedProducts = transformProductsFromDB(data);
         setProducts(transformedProducts);
 
-        // Get seller information for products that have seller_id
-        const sellerIds = [...new Set(data?.map(p => p.seller_id).filter(Boolean))];
-        if (sellerIds.length > 0) {
-          const { data: sellersData, error: sellersError } = await supabase
-            .from("profiles")
-            .select("id, brand_name, full_name")
-            .in("id", sellerIds);
-
-          if (!sellersError && sellersData) {
-            const sellersMap = sellersData.reduce((acc, seller) => {
-              acc[seller.id] = seller.brand_name || seller.full_name || 'Vendeur';
-              return acc;
-            }, {} as { [key: string]: string });
-            setSellersData(sellersMap);
-          }
-        }
       }
     } catch (error) {
       console.error(error);
@@ -118,19 +101,14 @@ const ShopPage = () => {
       result.sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
     } else if (sortOption === "new-only") {
       result = result.filter(p => p.isNew);
-    } else if (sortOption === "seller") {
-      result.sort((a, b) => {
-        const sellerA = a.seller_id ? sellersData[a.seller_id] || 'Vendeur' : 'Teknoland';
-        const sellerB = b.seller_id ? sellersData[b.seller_id] || 'Vendeur' : 'Teknoland';
-        return sellerA.localeCompare(sellerB);
-      });
+
     }
 
     setFilteredProducts(result);
 
     // Reset displayed products when filters change
     setDisplayedProducts(result.slice(0, pageSize));
-  }, [products, selectedCategory, selectedColor, sortOption, pageSize, sellersData]);
+  }, [products, selectedCategory, selectedColor, sortOption, pageSize]);
 
   // Couleurs disponibles pour la catégorie sélectionnée
   const categoryProducts = products.filter((p) => {

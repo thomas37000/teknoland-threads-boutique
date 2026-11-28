@@ -11,7 +11,7 @@ const corsHeaders = {
  * create-vinyle-checkout
  *
  * Stripe checkout pour les vinyles distribués (source : Airtable, table « Vinyles »).
- * - Authentifie l'utilisateur (JWT) et vérifie qu'il est admin OU distributor.
+ * - Authentifie l'utilisateur (JWT) et vérifie qu'il est admin.
  * - Récupère les vinyles ciblés depuis Airtable pour valider prix & stock côté serveur
  *   (on ne fait jamais confiance au prix envoyé par le client).
  * - Crée une commande `orders` (status=pending) + `order_items` (item_type='vinyle',
@@ -54,12 +54,12 @@ serve(async (req) => {
 
     const admin = createClient(supabaseUrl, supabaseServiceKey);
 
-    // Vérifier rôle (admin ou distributor)
+    // Vérifier rôle (admin)
     const { data: roles } = await admin
       .from("user_roles")
       .select("role")
       .eq("user_id", userId);
-    const allowed = (roles || []).some((r: any) => r.role === "admin" || r.role === "distributor");
+    const allowed = (roles || []).some((r: any) => r.role === "admin");
     if (!allowed) {
       return new Response(JSON.stringify({ error: "Accès distributeur requis" }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },

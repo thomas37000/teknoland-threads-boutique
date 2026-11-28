@@ -9,7 +9,7 @@ const corsHeaders = {
 
 const resend = new Resend(Deno.env.get("RESEND_API_KEY"));
 
-const ALLOWED_ROLES = ["client", "seller", "distributor", "admin"] as const;
+const ALLOWED_ROLES = ["client", "admin"] as const;
 type AppRole = (typeof ALLOWED_ROLES)[number];
 
 interface InviteRequest {
@@ -94,9 +94,10 @@ Deno.serve(async (req) => {
     const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
     if (!validateEmail(email)) return jsonResponse({ error: "Email invalide" }, 400);
 
-    const role: AppRole = ALLOWED_ROLES.includes(body.role as AppRole)
-      ? (body.role as AppRole)
-      : "client";
+    if (body.role !== undefined && !ALLOWED_ROLES.includes(body.role as AppRole)) {
+      return jsonResponse({ error: "Rôle invalide : admin ou client uniquement" }, 400);
+    }
+    const role: AppRole = body.role ?? "client";
     const firstname = (body.firstname ?? "").trim().slice(0, 100);
     const lastname = (body.lastname ?? "").trim().slice(0, 100);
 
@@ -125,6 +126,7 @@ Deno.serve(async (req) => {
     const newUserId = created.user.id;
 
     // 4. Rôle dans user_roles (source de vérité RBAC)
+    await adminClient.from("user_roles").delete().eq("user_id", newUserId);
     const { error: roleError } = await adminClient
       .from("user_roles")
       .insert({ user_id: newUserId, role });

@@ -286,14 +286,13 @@ const ClientDialogs = ({
                 onChange={(e) =>
                   setCurrentClient(
                     currentClient
-                      ? { ...currentClient, roles: e.target.value as "client" | "admin" | "seller" }
+                      ? { ...currentClient, roles: e.target.value as "client" | "admin" }
                       : null
                   )
                 }
                 className="col-span-3 px-3 py-2 border rounded-md"
               >
                 <option value="client">Client</option>
-                <option value="seller">Vendeur</option>
                 <option value="admin">Admin</option>
               </select>
             </div>

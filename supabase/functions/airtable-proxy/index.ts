@@ -315,9 +315,8 @@ serve(async (req) => {
       .eq('user_id', user.id);
     const roleList = (roles ?? []).map((r: { role: string }) => r.role);
     const isAdmin = roleList.includes('admin');
-    const isDistributor = roleList.includes('distributor');
 
-    if (!isAdmin && !isDistributor) {
+    if (!isAdmin) {
       console.warn(`airtable-proxy: forbidden for user ${user.id}`);
       return new Response(
         JSON.stringify({ error: 'Forbidden' }),
