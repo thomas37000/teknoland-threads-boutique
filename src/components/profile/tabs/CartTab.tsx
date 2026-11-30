@@ -80,41 +80,6 @@ const CartTab = () => {
           </CardContent>
         </Card>
       )}
-
-                  {item.color && (
-                    <p className="text-sm text-gray-500">Couleur: {item.color}</p>
-                  )}
-                  <div className="flex items-center space-x-2 mt-2">
-                    <span className="text-sm text-gray-600">
-                      Quantité : {item.quantity}
-                    </span>
-                    <Button
-                      variant="destructive"
-                      size="sm"
-                      onClick={() => removeReservedItem(item.id)}
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </Button>
-                    <span className="ml-2 inline-flex items-center rounded-full border border-green-200 bg-green-50 px-2 py-0.5 text-xs font-medium text-green-700">
-                      Réservé
-                    </span>
-                  </div>
-                </div>
-                <div className="text-right">
-                  <p className="font-semibold">
-                    ${(item.price * item.quantity).toFixed(2)}
-                  </p>
-                </div>
-              </div>
-            ))}
-            <div className="flex justify-between items-center pt-4 border-t">
-              <span className="text-lg font-semibold">
-                Total réservé : ${reservedTotal.toFixed(2)}
-              </span>
-            </div>
-          </CardContent>
-        </Card>
-      )}
     </div>
   );
 };
