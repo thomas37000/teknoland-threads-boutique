@@ -20,6 +20,7 @@ export type Database = {
           month: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           count?: number
           month: string
@@ -50,6 +51,7 @@ export type Database = {
           soundcloud_username: string | null
           username: string | null
         }
+        ComputedFields: never
         Insert: {
           actif: Database["public"]["Enums"]["actif_state"]
           avatar?: string | null
@@ -95,6 +97,7 @@ export type Database = {
           id: string
           post_id: string
         }
+        ComputedFields: never
         Insert: {
           approved?: boolean
           author_name: string
@@ -124,7 +127,7 @@ export type Database = {
       blog_posts: {
         Row: {
           category: string | null
-          content: Json
+          content: NonNullable<Json>
           cover_image: string | null
           created_at: string
           editor_mode: string
@@ -137,9 +140,10 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
-          content?: Json
+          content?: NonNullable<Json>
           cover_image?: string | null
           created_at?: string
           editor_mode?: string
@@ -154,7 +158,7 @@ export type Database = {
         }
         Update: {
           category?: string | null
-          content?: Json
+          content?: NonNullable<Json>
           cover_image?: string | null
           created_at?: string
           editor_mode?: string
@@ -180,6 +184,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           color?: string | null
           created_at?: string
@@ -214,6 +219,7 @@ export type Database = {
           slug: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -249,6 +255,7 @@ export type Database = {
           subject: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -280,6 +287,7 @@ export type Database = {
           semaine_moyenne: number
           total: number
         }
+        ComputedFields: never
         Insert: {
           annee: string
           created_at?: string
@@ -315,6 +323,7 @@ export type Database = {
           updated_at: string
           year: number | null
         }
+        ComputedFields: never
         Insert: {
           artist?: string | null
           created_at?: string
@@ -361,6 +370,7 @@ export type Database = {
           release_id: number
           wantlist_count: number
         }
+        ComputedFields: never
         Insert: {
           collection_count?: number
           delta_collection?: number
@@ -398,6 +408,7 @@ export type Database = {
           unseen_wantlist_delta: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           last_admin_viewed_at?: string | null
@@ -431,6 +442,7 @@ export type Database = {
           product_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -461,6 +473,7 @@ export type Database = {
           id: number
           priority: string
         }
+        ComputedFields: never
         Insert: {
           cat_ideas?: string | null
           created_at?: string
@@ -483,6 +496,7 @@ export type Database = {
           id: string
           prompt: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -506,6 +520,7 @@ export type Database = {
           unsubscribed: boolean
           unsubscribed_at: string | null
         }
+        ComputedFields: never
         Insert: {
           confirmation_token: string
           confirmed?: boolean
@@ -542,6 +557,7 @@ export type Database = {
           quantity: number
           size: string | null
         }
+        ComputedFields: never
         Insert: {
           color?: string | null
           external_ref?: string | null
@@ -593,6 +609,7 @@ export type Database = {
           total: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -629,6 +646,7 @@ export type Database = {
           stock: number
           variations: Json | null
         }
+        ComputedFields: never
         Insert: {
           category: string
           colors?: string[] | null
@@ -702,6 +720,7 @@ export type Database = {
           totalSpent: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           accountStatus?: string | null
           address?: string | null
@@ -745,6 +764,7 @@ export type Database = {
           hero_bg: string | null
           id: string
         }
+        ComputedFields: never
         Insert: {
           airtable_monthly_quota?: number
           created_at?: string
@@ -770,6 +790,7 @@ export type Database = {
           type: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_order?: number
@@ -799,6 +820,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -820,6 +842,7 @@ export type Database = {
           brand_name: string | null
           id: string | null
         }
+        ComputedFields: never
         Insert: {
           brand_name?: string | null
           id?: string | null
@@ -837,8 +860,14 @@ export type Database = {
         Returns: undefined
       }
       generate_strict_slug: { Args: { input: string }; Returns: string }
-      get_current_user_role: { Args: never; Returns: string }
-      get_discogs_cron_secret: { Args: never; Returns: string }
+      get_current_user_role: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
+      get_discogs_cron_secret: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       get_profile_roles: { Args: { _user_id: string }; Returns: string }
       has_role: {
         Args: {
