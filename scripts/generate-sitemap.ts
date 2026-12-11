@@ -30,6 +30,7 @@ const staticEntries: SitemapEntry[] = [
   { path: "/about", changefreq: "monthly", priority: "0.6" },
   { path: "/contact", changefreq: "monthly", priority: "0.6" },
   { path: "/blog", changefreq: "weekly", priority: "0.7" },
+  { path: "/disquaires", changefreq: "weekly", priority: "0.7" },
 ];
 
 function xml(entries: SitemapEntry[]) {

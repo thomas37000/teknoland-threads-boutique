@@ -59,6 +59,9 @@ const Navbar = () => {
           <Link to="/shop" className="font-medium hover:text-tekno-blue transition-colors">
             {t('nav.shop')}
           </Link>
+          <Link to="/disquaires" className="font-medium hover:text-tekno-blue transition-colors">
+            Disquaires
+          </Link>
           <Link to="/macaron" className="font-medium hover:text-tekno-blue transition-colors">
             Macaron
           </Link>
@@ -127,6 +130,13 @@ const Navbar = () => {
               onClick={toggleMenu}
             >
               {t('nav.shop')}
+            </Link>
+            <Link
+              to="/disquaires"
+              className="py-3 border-b font-medium"
+              onClick={toggleMenu}
+            >
+              Disquaires
             </Link>
             <Link
               to="/about"

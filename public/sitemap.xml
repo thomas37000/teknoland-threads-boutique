@@ -26,6 +26,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://teknoland-threads-boutique.lovable.app/disquaires</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://teknoland-threads-boutique.lovable.app/shop/t-shirts</loc>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -48,6 +53,12 @@
   <url>
     <loc>https://teknoland-threads-boutique.lovable.app/blog/doomland-3-pour-2027</loc>
     <lastmod>2026-10-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://teknoland-threads-boutique.lovable.app/blog/la-partie-admin-du-site</loc>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
