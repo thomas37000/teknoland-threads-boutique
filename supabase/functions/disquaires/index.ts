@@ -1,6 +1,6 @@
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
 
-const TABLE_NAME = 'Disquaires'
+const TABLE_NAME = 'Distributeurs'
 // Airtable ne renvoie que les champs visibles dans cette vue.
 const VIEW_NAME = 'Disquaires'
 const MAX_PAGES = 100
