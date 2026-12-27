@@ -51,6 +51,7 @@ const apiMenuItems: MenuItem[]= [
   { value: "distribution", label: "Distribution", icon: Truck, href: "/distribution" },
   { value: "lovable", label: "Lovable", icon: Heart },
   { value: "soundcloud", label: "SoundCloud", icon: Cloud },
+  { value: "disquaires", label: "Disquaires", icon: Truck },
 ];
 
 const linksMenuItems: MenuItem[] = [
