@@ -13,8 +13,8 @@ export type StoreTypeFilter = "all" | "physical" | "digital"
 const FIELD_ALIASES = {
   name: ["nom", "name", "disquaire", "nom du disquaire"],
   country: ["pays", "country"],
-  type: ["type", "physique / numérique", "physique numerique", "type de disquaire", "format"],
-  website: ["site web", "site internet", "site_web", "website", "url", "lien"],
+  type: ["type", "physique / numérique", "physique numerique", "type de disquaire", "format", "shop"],
+  website: ["site web", "site internet", "site_web", "website", "url", "lien", "shop_url"],
   image: ["image", "logo", "photo"],
   city: ["ville", "city"],
   address: ["adresse", "address"],

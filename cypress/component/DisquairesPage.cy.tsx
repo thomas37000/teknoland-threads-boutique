@@ -7,18 +7,18 @@ const records = [
     fields: {
       Nom: "Disquaire de Paris",
       Pays: "France",
-      Type: "Physique",
+      Shop: "Shop physique",
       Ville: "Paris",
       Horaires: "10h–19h",
     },
   },
   {
     id: "rec-online",
-    fields: { Nom: "Vinyles en Ligne", Pays: "Belgique", Type: "Numérique" },
+    fields: { Nom: "Vinyles en Ligne", Pays: "Belgique", Shop: "Shop numérique", Shop_url: "https://example.com/" },
   },
   {
     id: "rec-both",
-    fields: { Nom: "Planète Disque", Pays: "France", Type: ["Physique", "Numérique"] },
+    fields: { Nom: "Planète Disque", Pays: "France", Shop: "Shop physique & numérique" },
   },
 ]
 
@@ -47,6 +47,8 @@ describe("Page Disquaires", () => {
     cy.getByTestId("record-store-card").should("have.length", 2)
     cy.contains("Disquaire de Paris").should("not.exist")
     cy.contains("Vinyles en Ligne").should("be.visible")
+    cy.contains('[data-testid="record-store-card"]', "Vinyles en Ligne")
+      .find('a').should("have.attr", "href", "https://example.com/")
     cy.contains("Planète Disque").should("be.visible")
   })
 

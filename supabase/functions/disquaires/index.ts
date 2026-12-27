@@ -1,9 +1,10 @@
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
 
 const TABLE_NAME = 'Distributeurs'
-// Airtable ne renvoie que les champs visibles dans cette vue.
-const VIEW_NAME = 'Disquaires'
+const VIEW_NAME = 'Grid view'
 const MAX_PAGES = 100
+// Une vue filtre les lignes, pas les champs : limiter explicitement la réponse publique.
+const PUBLIC_FIELDS = new Set(['Nom', 'Pays', 'Shop', 'Adresse', 'URL', 'Shop_url', 'Url_teknoland', 'Url_lien', 'Url_lien_teknoland'])
 
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), {
   status,
@@ -44,7 +45,10 @@ Deno.serve(async (req) => {
         }, response.status)
       }
 
-      records.push(...(data.records ?? []))
+      records.push(...(data.records ?? []).map((record: { id: string; fields: Record<string, unknown> }) => ({
+        id: record.id,
+        fields: Object.fromEntries(Object.entries(record.fields ?? {}).filter(([name]) => PUBLIC_FIELDS.has(name))),
+      })))
       offset = data.offset
       if (!offset) return json({ records })
     }
