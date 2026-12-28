@@ -2,6 +2,8 @@
 
 Dans **Admin → Disquaires**, les données viennent de la table Airtable **Distributeurs**, vue **Grid view**. Actualiser recharge la liste ; la recherche porte sur tous les champs.
 
+La liste affiche **France** par défaut. Les filtres **Pays** et **Physique / numérique** se combinent avec la recherche. Un disquaire mixte apparaît dans les deux types. **Réinitialiser les filtres** affiche tous les pays et tous les types, et efface la recherche. Les choix sont conservés dans l’adresse pendant la navigation.
+
 - **Ajouter un disquaire** : renseigner le nom obligatoire et les autres champs, puis Enregistrer.
 - **Modifier** : le crayon ouvre tous les champs. Seuls les champs réellement changés sont envoyés à Airtable, pour préserver les autres valeurs.
 - **Supprimer** : la poubelle ouvre une confirmation. La suppression est définitive dans Airtable.
