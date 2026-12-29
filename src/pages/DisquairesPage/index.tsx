@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react"
+import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { Helmet } from "react-helmet-async"
 import { ExternalLink, Globe2, MapPin, RotateCcw, Store } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
@@ -21,12 +21,15 @@ import {
   StoreTypeFilter,
 } from "./utils"
 
+const DEFAULT_COUNTRY = "France"
+
 const DisquairesPage = () => {
   const [records, setRecords] = useState<DisquaireRecord[]>([])
   const [country, setCountry] = useState("all")
-  const [type, setType] = useState<StoreTypeFilter>("all")
+  const [type, setType] = useState<StoreTypeFilter>("physical")
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState("")
+  const defaultsApplied = useRef(false)
 
   const loadRecords = useCallback(async () => {
     setLoading(true)
@@ -44,6 +47,14 @@ const DisquairesPage = () => {
   useEffect(() => { void loadRecords() }, [loadRecords])
 
   const countries = useMemo(() => sortedCountries(records), [records])
+
+  // Par défaut : les disquaires français, puis les physiques.
+  useEffect(() => {
+    if (defaultsApplied.current || records.length === 0) return
+    defaultsApplied.current = true
+    setCountry(countries.includes(DEFAULT_COUNTRY) ? DEFAULT_COUNTRY : "all")
+  }, [records, countries])
+
   const filteredRecords = useMemo(() => records.filter((record) =>
     (country === "all" || storeCountry(record) === country) && matchesStoreType(record, type),
   ), [records, country, type])
