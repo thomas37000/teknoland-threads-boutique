@@ -21,6 +21,22 @@ const mountAdmin = () => {
   cy.contains('td', 'Disquaire test').should('be.visible')
 }
 describe('Gestion admin des disquaires', () => {
+  it('efface la recherche avec la croix sans modifier les filtres', () => {
+    mountAdmin()
+    cy.get('[aria-label="Effacer la recherche"]').should('not.exist')
+    cy.get('[aria-label="Filtrer par physique ou numérique"]').click()
+    cy.get('[role="option"]').contains(/^Physique$/).click()
+    cy.get('[aria-label="Rechercher un disquaire"]').type('inconnu')
+    cy.contains('td', 'Disquaire test').should('not.exist')
+    cy.get('[aria-label="Effacer la recherche"]').click()
+    cy.get('[aria-label="Rechercher un disquaire"]').should('have.value', '')
+    cy.get('[aria-label="Effacer la recherche"]').should('not.exist')
+    cy.get('[aria-label="Filtrer par pays"]').should('contain', 'France')
+    cy.get('[aria-label="Filtrer par physique ou numérique"]').should('contain', 'Physique')
+    cy.contains('td', 'Disquaire test').should('be.visible')
+    cy.contains('td', 'Plateforme française').should('not.exist')
+    cy.contains('td', 'Magasin belge').should('not.exist')
+  })
   it('affiche uniquement la France par défaut', () => {
     mountAdmin()
     cy.get('[aria-label="Filtrer par pays"]').should('contain', 'France')

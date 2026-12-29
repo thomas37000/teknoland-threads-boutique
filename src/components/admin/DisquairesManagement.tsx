@@ -10,7 +10,7 @@ import { matchesStoreType, sortedCountries, storeCountry, StoreTypeFilter } from
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog'
 import { AlertDialog, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogCancel, AlertDialogAction } from '@/components/ui/alert-dialog'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
-import { Plus, Pencil, Trash2, RefreshCw } from 'lucide-react'
+import { Plus, Pencil, Trash2, RefreshCw, X } from 'lucide-react'
 import { AirtableField, DisquaireFields, fieldText, isJsonField } from './disquaires/DisquaireFields'
 
 interface RecordData { id: string; fields: Record<string, unknown> }
@@ -83,7 +83,10 @@ export default function DisquairesManagement() {
   return <section>
     <div className="mb-5 flex flex-wrap items-center justify-between gap-3"><h2 className="text-2xl font-bold">Disquaires</h2><div className="flex gap-2"><Button variant="outline" onClick={() => query.refetch()} disabled={query.isFetching}><RefreshCw className="mr-2 h-4 w-4" />Actualiser</Button><Button onClick={() => open(null)} disabled={!query.data}><Plus className="mr-2 h-4 w-4" />Ajouter un disquaire</Button></div></div>
     <p className="mb-4 text-muted-foreground">Table Distributeurs · Grid view. Tous les champs sont visibles ici ; les champs calculés sont en lecture seule. Les contacts restent privés.</p>
-    <Input aria-label="Rechercher un disquaire" placeholder="Rechercher dans tous les champs…" value={search} onChange={e => setSearch(e.target.value)} className="mb-4 max-w-md" />
+    <div className="relative mb-4 max-w-md">
+      <Input aria-label="Rechercher un disquaire" placeholder="Rechercher dans tous les champs…" value={search} onChange={e => setSearch(e.target.value)} className="pr-10" />
+      {search && <Button type="button" variant="ghost" size="icon" aria-label="Effacer la recherche" className="absolute right-1 top-1/2 h-8 w-8 -translate-y-1/2" onClick={() => setSearch('')}><X className="h-4 w-4" aria-hidden="true" /></Button>}
+    </div>
     <section aria-label="Filtres des disquaires" className="mb-4 rounded-lg border bg-card p-4">
       <div className="grid gap-4 sm:grid-cols-2 lg:max-w-2xl">
         <div><label htmlFor="admin-country-filter" className="mb-2 block text-sm font-medium">Pays</label>
