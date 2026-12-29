@@ -1,4 +1,5 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { sendDiscogsNotificationEmail, type DiscogsNotificationDelta } from "./notifications.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -82,7 +83,7 @@ Deno.serve(async (req) => {
 
     const { data: releases, error: relErr } = await supabase
       .from("discogs_releases")
-      .select("release_id, current_collection_count, current_wantlist_count, num_for_sale")
+      .select("release_id, title, artist, current_collection_count, current_wantlist_count, num_for_sale")
       .order("release_id", { ascending: true })
       .range(cursor, cursor + BATCH_SIZE - 1);
 
@@ -93,6 +94,7 @@ Deno.serve(async (req) => {
     let totalDeltaWantlist = 0;
     let totalDeltaForSale = 0;
     const historyRows: any[] = [];
+    const notificationDeltas: DiscogsNotificationDelta[] = [];
     const updates: {
       release_id: number;
       have: number;
@@ -145,6 +147,18 @@ Deno.serve(async (req) => {
       if (dColl > 0) totalDeltaCollection += dColl;
       if (dWant > 0) totalDeltaWantlist += dWant;
       if (dSale > 0) totalDeltaForSale += dSale;
+
+      if (dColl > 0 || dWant > 0 || dSale > 0) {
+        notificationDeltas.push({
+          release_id: rel.release_id,
+          title: rel.title ?? null,
+          artist: rel.artist ?? null,
+          delta_collection: dColl,
+          delta_wantlist: dWant,
+          delta_for_sale: dSale,
+        });
+      }
+
       processed += 1;
 
       if (remaining < 5) await sleep(60_000);
@@ -182,9 +196,22 @@ Deno.serve(async (req) => {
       })
       .eq("singleton", true);
 
-    console.log(`[discogs-sync-stats] done caller=${callerId} processed=${processed} duration_ms=${Date.now() - startedAt}`);
+    let emailSent = false;
+    let emailError: string | null = null;
+    try {
+      const emailResult = await sendDiscogsNotificationEmail(notificationDeltas);
+      emailSent = emailResult.sent;
+      if (emailResult.sent) {
+        console.log(`[discogs-sync-stats] notification email sent lines=${emailResult.lines.length} id=${emailResult.id ?? "unknown"}`);
+      }
+    } catch (error) {
+      emailError = error instanceof Error ? error.message : String(error);
+      console.error(`[discogs-sync-stats] notification email failed: ${emailError}`);
+    }
+
+    console.log(`[discogs-sync-stats] done caller=${callerId} processed=${processed} email_sent=${emailSent} duration_ms=${Date.now() - startedAt}`);
     return new Response(
-      JSON.stringify({ ok: true, processed, totalDeltaCollection, totalDeltaWantlist, totalDeltaForSale, nextCursor }),
+      JSON.stringify({ ok: true, processed, totalDeltaCollection, totalDeltaWantlist, totalDeltaForSale, nextCursor, emailSent, emailError }),
       { headers: { ...corsHeaders, "Content-Type": "application/json" } },
     );
   } catch (e) {
