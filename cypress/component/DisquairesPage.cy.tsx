@@ -8,6 +8,7 @@ const records = [
       Nom: "Disquaire de Paris",
       Pays: "France",
       Shop: "Shop physique",
+      Image: [{ url: "https://example.com/disquaire-paris.jpg", filename: "disquaire-paris.jpg" }],
       Ville: "Paris",
       Horaires: "10h–19h",
     },
@@ -73,6 +74,14 @@ describe("Page Disquaires", () => {
     cy.getByTestId("record-store-card").should("have.length", 1)
     cy.contains("Planète Disque").should("be.visible")
     cy.contains("Disquaire de Paris").should("not.exist")
+  })
+
+  it("affiche l’image Airtable du disquaire", () => {
+    mountPage()
+    cy.contains('[data-testid="record-store-card"]', "Disquaire de Paris")
+      .find('img[alt="Disquaire de Paris"]')
+      .should("be.visible")
+      .and("have.attr", "src", "https://example.com/disquaire-paris.jpg")
   })
 
   it("affiche les autres champs visibles de la vue Airtable", () => {

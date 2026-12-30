@@ -4,7 +4,7 @@ const TABLE_NAME = 'Distributeurs'
 const VIEW_NAME = 'Grid view'
 const MAX_PAGES = 100
 // Une vue filtre les lignes, pas les champs : limiter explicitement la réponse publique.
-const PUBLIC_FIELDS = new Set(['Nom', 'Pays', 'Shop', 'Adresse', 'URL', 'Shop_url', 'Url_teknoland', 'Url_lien', 'Url_lien_teknoland'])
+const PUBLIC_FIELDS = new Set(['Nom', 'Pays', 'Shop', 'Adresse', 'URL', 'Shop_url', 'Url_teknoland', 'Url_lien', 'Url_lien_teknoland', 'Image', 'Logo', 'Photo'])
 
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), {
   status,
