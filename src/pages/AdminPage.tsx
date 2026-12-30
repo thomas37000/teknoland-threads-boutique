@@ -20,6 +20,7 @@ import { AdminSidebar } from "@/components/admin/AdminSidebar";
 import ApiAirtableManagement from "@/components/admin/ApiAirtableManagement";
 import BlogManagement from "@/components/admin/BlogManagement";
 import DisquairesManagement from "@/components/admin/DisquairesManagement";
+import StockDistributeursManagement from "@/components/admin/StockDistributeursManagement";
 
 const AdminPage = () => {
   const [unreadMessagesCount, setUnreadMessagesCount] = useState(0);
@@ -108,6 +109,7 @@ const AdminPage = () => {
             {activeTab === "discogs" && <DiscogsManagement />}
             {activeTab === "soundcloud" && <SoundCloudManagement />}
             {activeTab === "disquaires" && <DisquairesManagement />}
+            {activeTab === "stockDistributeurs" && <StockDistributeursManagement />}
             {activeTab === "blog" && <BlogManagement />}
           </div>
         </main>
