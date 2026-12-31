@@ -107,7 +107,7 @@ export default function StockDistributeursManagement() {
                         {name === 'Dernier relevé stock' ? formatDate(record.fields[name]) : (
                           <>
                             {formatStockValue(record.fields[name])}
-                            {(name === 'Total Vinyles' || name === STOCK_DISTRIBUTOR_FIELD) && formatStockValue(record.fields[name]) !== '—' && ' vinyles'}
+                            {(name === 'Total Vinyles' || name === STOCK_DISTRIBUTOR_FIELD) && formatStockValue(record.fields.Distributeur).trim().toLowerCase() !== 'total' && formatStockValue(record.fields[name]) !== '—' && ' vinyles'}
                           </>
                         )}
                       </TableCell>
