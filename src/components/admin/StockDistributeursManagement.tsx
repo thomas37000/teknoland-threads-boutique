@@ -56,12 +56,34 @@ function formatDate(value: unknown): string {
     : { dateStyle: 'short' })
 }
 
+function toNumber(value: unknown): number {
+  if (typeof value === 'number') return Number.isFinite(value) ? value : Number.NEGATIVE_INFINITY
+  if (typeof value === 'string') {
+    const parsed = Number(value.replace(/\s/g, '').replace(',', '.'))
+    return Number.isFinite(parsed) ? parsed : Number.NEGATIVE_INFINITY
+  }
+  return Number.NEGATIVE_INFINITY
+}
+
+function isTotalRow(record: StockRecord): boolean {
+  return formatValue(record.fields['Distributeur']).trim().toLowerCase() === 'total'
+}
+
+function sortRecords(records: StockRecord[]): StockRecord[] {
+  return [...records].sort((a, b) => {
+    const aTotal = isTotalRow(a)
+    const bTotal = isTotalRow(b)
+    if (aTotal !== bTotal) return aTotal ? -1 : 1
+    return toNumber(b.fields['Total Stock distributeur']) - toNumber(a.fields['Total Stock distributeur'])
+  })
+}
+
 export default function StockDistributeursManagement() {
   const query = useQuery<StockResponse>({
     queryKey: ['admin-stock-distributeurs'],
     queryFn: fetchStockDistributeurs,
   })
-  const records = query.data?.records ?? []
+  const records = sortRecords(query.data?.records ?? [])
 
   return (
     <section aria-labelledby="stock-distributeurs-title">
