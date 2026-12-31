@@ -104,7 +104,12 @@ export default function StockDistributeursManagement() {
                   <TableRow key={record.id}>
                     {FIELD_NAMES.map((name) => (
                       <TableCell key={name} className={name === 'Dernier relevé stock' ? 'whitespace-nowrap' : 'min-w-32'}>
-                        {name === 'Dernier relevé stock' ? formatDate(record.fields[name]) : formatStockValue(record.fields[name])}
+                        {name === 'Dernier relevé stock' ? formatDate(record.fields[name]) : (
+                          <>
+                            {formatStockValue(record.fields[name])}
+                            {(name === 'Total Vinyles' || name === STOCK_DISTRIBUTOR_FIELD) && formatStockValue(record.fields[name]) !== '—' && ' vinyles'}
+                          </>
+                        )}
                       </TableCell>
                     ))}
                   </TableRow>
