@@ -1,4 +1,4 @@
-import { Package, Users, Tag, Filter, Mail, Heart, Calculator, Image, Music, Disc3, Cloud, Truck, Database, DatabaseBackup, HardDrive, Cat, Star, Text } from "lucide-react";
+import { Package, Users, Tag, Filter, Mail, Heart, Calculator, Image, Music, Disc2, Disc3, Cloud, Truck, Database, DatabaseBackup, DatabaseZap , HardDrive, Cat, Star, Text } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Badge } from "@/components/ui/badge";
 import { useDiscogsUnseen } from "@/hooks/useDiscogs";
@@ -51,12 +51,12 @@ const apiMenuItems: MenuItem[]= [
   { value: "distribution", label: "Distribution", icon: Truck, href: "/distribution" },
   { value: "lovable", label: "Lovable", icon: Heart },
   { value: "soundcloud", label: "SoundCloud", icon: Cloud },
-  { value: "disquaires", label: "Disquaires", icon: Truck },
+  { value: "disquaires", label: "Disquaires", icon: Disc2 },
   { value: "stockDistributeurs", label: "Stock Distributeurs", icon: Database },
 ];
 
 const linksMenuItems: MenuItem[] = [
-  { value: "Airtable", label: "Airtable", icon: Database, href: "https://airtable.com/appSuJdzsJZZYHqUf/tbl7kClC80WYUoYq2/viwOMXAikMLfmFvf2", target: "_blank" },
+  { value: "Airtable", label: "Airtable", icon: DatabaseZap , href: "https://airtable.com/appSuJdzsJZZYHqUf/tbl7kClC80WYUoYq2/viwOMXAikMLfmFvf2", target: "_blank" },
   { value: "Github", label: "Github", icon: Cat, href: "https://github.com/thomas37000/teknoland-threads-boutique", target: "_blank" },
   { value: "Portfolio", label: "Portfolio", icon: Star, href: "https://thomas-chalanson-portfolio.lovable.app/", target: "_blank" },
   { value: "Supabase", label: "Supabase", icon: DatabaseBackup, href: "https://supabase.com/dashboard/org/hhidraefjatqiwuysmnz", target: "_blank" },
